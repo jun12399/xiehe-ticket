@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+env/
+
+# Node
+node_modules/
+dist/
+
+# 数据 & 日志
+data/
+logs/
+*.db
+*.sqlite3
+
+# 配置（含敏感信息）
+config.yaml
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# 浏览器会话
+browser_sessions/
+screenshots/
+captcha/

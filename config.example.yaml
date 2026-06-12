@@ -1,0 +1,46 @@
+# 协和医院自动抢票工具 - 配置文件
+# 复制此文件为 config.yaml 并修改相应配置
+
+# 数据库
+DATABASE_URL: "sqlite+aiosqlite:///data/xiehe.db"
+
+# Redis (可选，用于缓存会话)
+REDIS_URL: "redis://localhost:6379/0"
+
+# 服务配置
+HOST: "0.0.0.0"
+PORT: 8000
+
+# 安全密钥（生产环境请务必修改！）
+SECRET_KEY: "change-me-in-production"
+ENCRYPTION_KEY: "change-me-fernet-key-32bytes!"
+
+# 浏览器配置
+BROWSER_HEADLESS: true       # 是否无头模式（调试时可设为false）
+BROWSER_SLOW_MO: 200         # 操作延迟(毫秒)，模拟人类
+
+# 验证码等待超时
+CAPTCHA_TIMEOUT: 120          # 验证码输入等待秒数
+
+# 日志
+LOG_LEVEL: "INFO"
+
+# === 通知配置 ===
+
+# 企业微信机器人 Webhook（可选）
+WECOM_WEBHOOK_URL: ""
+
+# Server酱 Key（可选，用于微信推送）
+# 申请地址：https://sct.ftqq.com/
+SERVER_CHAN_KEY: ""
+
+# === 协和医院挂号配置 ===
+
+# 挂号平台 URL（需根据实际情况调整）
+XIEHE_LOGIN_URL: "https://example.com/login"
+XIEHE_APPOINTMENT_URL: "https://example.com/appointment"
+
+# 放号时间配置
+# 协和医院通常每天下午15:00放出第7天的号源
+DAILY_RELEASE_TIME: "15:00"
+ADVANCE_DAYS: 7  # 提前放号天数

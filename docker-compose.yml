@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: xiehe-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/logs:/app/logs
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - CONFIG_FILE=/app/config.yaml
+      - TZ=Asia/Shanghai
+    restart: unless-stopped
+    networks:
+      - xiehe-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: xiehe-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - xiehe-net
+
+  # 可选：Redis 用于会话缓存
+  redis:
+    image: redis:7-alpine
+    container_name: xiehe-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - xiehe-net
+
+volumes:
+  redis-data:
+
+networks:
+  xiehe-net:
+    driver: bridge
